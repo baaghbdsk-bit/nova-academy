@@ -1,0 +1,22 @@
+# NOVA Academy
+
+> An interactive, zero-dependency course that takes a complete beginner from Python basics to building real AI agents. Runs entirely in the browser.
+
+NOVA Academy teaches agentic AI from first principles: models, tokens, prompts, tools, memory/RAG, context engineering, ReAct and planning, multi-agent systems, evals, guardrails, and shipping. Every lesson runs real Python in the browser (via Pyodide), so learners execute code instead of just reading.
+
+## Key pages
+- Home: https://agentic.neubench.workers.dev/
+- Learning path: https://agentic.neubench.workers.dev/#/path
+- Glossary (58 terms): https://agentic.neubench.workers.dev/#/glossary
+- Curated videos (67 picks): https://agentic.neubench.workers.dev/#/videos
+- Code lab: https://agentic.neubench.workers.dev/#/lab
+- Spaced repetition review: https://agentic.neubench.workers.dev/#/review
+
+## Facts
+- 9 acts, 47 lessons, ~21 hours of focused work.
+- 58 plain-language glossary terms, 67 verified YouTube picks, 52 flashcards, 13 code challenges.
+- Offline-first: runs in the browser, installable as a PWA, no API key required.
+- Open source: https://github.com/baaghbdsk-bit/nova-academy
+
+## Contact
+Repository: https://github.com/baaghbdsk-bit/nova-academy

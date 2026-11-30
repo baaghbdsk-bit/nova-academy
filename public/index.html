@@ -6,8 +6,36 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#15120e" />
 <title>NOVA Academy · Learn Agentic AI</title>
-<meta name="description" content="An interactive, gamified path from Python basics to building real AI agents." />
+<meta name="description" content="An interactive, gamified path from Python basics to building real AI agents. Run real Python in your browser." />
+<meta name="keywords" content="agentic AI, AI agents, Python, LLM, RAG, prompt engineering, FastAPI, machine learning course" />
+<meta name="author" content="NOVA Academy" />
+<link rel="canonical" href="https://agentic.neubench.workers.dev/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NOVA Academy" />
+<meta property="og:title" content="NOVA Academy · Learn Agentic AI" />
+<meta property="og:description" content="From zero AI knowledge to building real AI agents. Run real Python in your browser. 9 acts, 47 lessons." />
+<meta property="og:url" content="https://agentic.neubench.workers.dev/" />
+<meta property="og:image" content="https://agentic.neubench.workers.dev/icons/icon-512.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="NOVA Academy · Learn Agentic AI" />
+<meta name="twitter:description" content="From zero AI knowledge to building real AI agents. Run real Python in your browser." />
+<meta name="twitter:image" content="https://agentic.neubench.workers.dev/icons/icon-512.png" />
+
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%23e0683a'/><circle cx='50' cy='50' r='14' fill='%2315120e'/></svg>" />
+<link rel="llms" href="/llms.txt" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"NOVA Academy","description":"An interactive, gamified path from Python basics to building real AI agents. Runs real Python in the browser.","provider":{"@type":"Organization","name":"NOVA Academy","url":"https://agentic.neubench.workers.dev/"},"url":"https://agentic.neubench.workers.dev/","inLanguage":"en","educationalLevel":"Beginner to Advanced","teaches":["Python","LLMs","Prompt engineering","Tool calling","RAG","AI agents","Evals","Deployment"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT21H"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"NOVA Academy","url":"https://agentic.neubench.workers.dev/","potentialAction":{"@type":"SearchAction","target":"https://agentic.neubench.workers.dev/#/glossary?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -42,6 +70,14 @@
   <div id="modal" class="modal-root" hidden></div>
   <div id="confetti" class="confetti" aria-hidden="true"></div>
 
+  <noscript>
+    <div style="max-width:720px;margin:40px auto;padding:24px;font-family:sans-serif;color:#f1e9dc;background:#15120e">
+      <h1>NOVA Academy</h1>
+      <p>An interactive, gamified path from Python basics to building real AI agents. This app requires JavaScript to run. Enable JavaScript to start learning.</p>
+      <p>Course: 9 acts, 47 lessons, ~21 hours. Topics: Python, LLMs, tokens, prompts, tool calling, RAG, embeddings, context engineering, ReAct, planning, multi-agent systems, evals, guardrails, deployment.</p>
+      <p>Source: <a href="https://github.com/baaghbdsk-bit/nova-academy" style="color:#e0683a">github.com/baaghbdsk-bit/nova-academy</a></p>
+    </div>
+  </noscript>
   <script type="module" src="/js/app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {

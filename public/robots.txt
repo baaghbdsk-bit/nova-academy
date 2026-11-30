@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agentic.neubench.workers.dev/sitemap.xml
+
+# AI crawlers welcome
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
