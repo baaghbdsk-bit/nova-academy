@@ -1487,6 +1487,56 @@ function maybeOnboard() {
   $('#obName').addEventListener('keydown', (e) => { if (e.key === 'Enter') finish(e.target.value.trim()); });
 }
 
+/* ----------------------------- install prompt ----------------------------- */
+
+let deferredInstallPrompt = null;
+
+function setupInstallPrompt() {
+  if (window.matchMedia('(display-mode: standalone)').matches) return;
+  const dismissed = localStorage.getItem('nova.installDismissed');
+  if (dismissed && Date.now() - Number(dismissed) < 7 * 86400000) return;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    showInstallBanner();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    hideInstallBanner();
+    toast('NOVA Academy installed', { iconName: 'sparkles' });
+  });
+}
+
+function showInstallBanner() {
+  if (document.querySelector('.install-banner')) return;
+  const banner = document.createElement('div');
+  banner.className = 'install-banner';
+  banner.innerHTML = `
+    <span class="install-banner__icon">${icon('sparkles')}</span>
+    <span class="install-banner__text">Install NOVA Academy for offline access</span>
+    <button class="btn btn--small btn--primary" id="installBtn">Install</button>
+    <button class="btn btn--small btn--ghost" id="installDismiss">Not now</button>`;
+  document.body.appendChild(banner);
+  banner.querySelector('#installBtn').addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    hideInstallBanner();
+    if (outcome === 'dismissed') localStorage.setItem('nova.installDismissed', String(Date.now()));
+  });
+  banner.querySelector('#installDismiss').addEventListener('click', () => {
+    localStorage.setItem('nova.installDismissed', String(Date.now()));
+    hideInstallBanner();
+  });
+}
+
+function hideInstallBanner() {
+  document.querySelector('.install-banner')?.remove();
+}
+
 /* -------------------------------- router --------------------------------- */
 
 function bindGo(root) {
@@ -1532,6 +1582,7 @@ store.subscribe(() => {
 
 render();
 setTimeout(maybeOnboard, 500);
+setupInstallPrompt();
 
 // keyboard shortcuts
 window.addEventListener('keydown', (e) => {

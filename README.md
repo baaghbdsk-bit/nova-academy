@@ -13,7 +13,7 @@ cd "D:\Agentic ai"
 npm start
 ```
 
-Open **http://localhost:4173** in your browser. See `DEPLOY.md` for Cloudflare Pages + backend hosting.
+Open **http://localhost:4173** in your browser. See `DEPLOY.md` for Cloudflare Pages + backend hosting. The app is a PWA: install it from the browser for offline access.
 
 Requirements:
 - **Node.js 18+** (tested on Node 26)
