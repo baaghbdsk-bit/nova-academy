@@ -1,0 +1,14 @@
+{
+  "name": "nova-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOVA Academy — an interactive, gamified path from Python basics to agentic AI.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
