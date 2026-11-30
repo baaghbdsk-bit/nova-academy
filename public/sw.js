@@ -1,4 +1,4 @@
-const CACHE = 'nova-academy-v1';
+const CACHE = 'nova-academy-v2';
 const PRECACHE = [
   '/',
   '/index.html',

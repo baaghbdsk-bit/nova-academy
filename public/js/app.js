@@ -6,6 +6,7 @@ import { videoPicks, videoGroups } from './data/videos.js';
 import { store, todayKey } from './store.js';
 import { mountLesson } from './engine.js';
 import { icon, esc, toast, confetti, modal, agentOrb, ring, fmtMinutes, fmtTime, fmtNum, dayLabel, copyText, apiUrl } from './ui.js';
+import { runPython } from './pyodide-runner.js';
 import { loadTokenizer, encode, visible, TOKEN_SAMPLES, TOKEN_MODELS } from './tokenizer.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -621,12 +622,7 @@ function viewLab() {
     term.hidden = false;
     term.innerHTML = `<div class="term__head"><span class="dot"></span> running</div><div class="term__empty">executing playground.pyâ€¦</div>`;
     try {
-      const res = await fetch(apiUrl('/api/run'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: ta.value }),
-      });
-      const data = await res.json();
+      const data = await runPython(ta.value);
       const head = data.ok
         ? `<div class="term__head"><span class="dot"></span> exit ${data.exitCode} Â· ${data.ms}ms</div>`
         : `<div class="term__head"><span class="dot is-bad"></span> ${data.timedOut ? 'timed out' : `exit ${data.exitCode}`} Â· ${data.ms}ms</div>`;
@@ -675,7 +671,10 @@ function viewLab() {
       const usage = data.usage ? `${data.usage.prompt_tokens || 0} in Â· ${data.usage.completion_tokens || 0} out` : 'usage not reported';
       liveResult.innerHTML = `<span class="ok">${esc(data.content)}</span><span class="meta">${esc(usage)}</span>`;
     } catch (err) {
-      liveResult.innerHTML = `<span class="err">${esc(err.message || String(err))}</span>`;
+      const msg = /fetch/i.test(err.message || '')
+        ? 'No backend reachable. Live calls need a server (npm start locally, or set nova.apiBase to a hosted backend). The rest of the Lab runs fully in your browser.'
+        : (err.message || String(err));
+      liveResult.innerHTML = `<span class="err">${esc(msg)}</span>`;
     } finally {
       btn.disabled = false;
       btn.innerHTML = `${icon('bolt')} Call live model`;

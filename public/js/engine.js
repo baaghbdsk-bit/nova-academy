@@ -4,6 +4,7 @@ import { store } from './store.js';
 import { videosForLesson } from './data/videos.js';
 import { icon, esc, toast, confetti, copyText, modal, apiUrl } from './ui.js';
 import { mountDemo } from './demos.js';
+import { runPython as runPyodide } from './pyodide-runner.js';
 
 /* ----------------------------- syntax highlight --------------------------- */
 
@@ -48,19 +49,7 @@ function codeBlock(beat) {
 
 /* ------------------------------- run python ------------------------------- */
 
-async function runPython(code) {
-  const res = await fetch(apiUrl('/api/run'), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ code }),
-  });
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(text || `HTTP ${res.status}`);
-  }
-  return res.json();
-}
-
+// (runner moved to pyodide-runner.js)
 function evalCheck(check, result) {
   if (!check) return true;
   switch (check.type) {
@@ -436,7 +425,7 @@ export function mountLesson(root, lesson, handlers = {}) {
       term.hidden = false;
       term.innerHTML = `<div class="term__head"><span class="dot"></span> running</div><div class="term__empty">executing main.py…</div>`;
       try {
-        const result = await runPython(code);
+        const result = await runPyodide(code);
         const head = result.ok
           ? `<div class="term__head"><span class="dot"></span> exit ${result.exitCode} · ${result.ms}ms</div>`
           : `<div class="term__head"><span class="dot is-bad"></span> ${result.timedOut ? 'timed out' : `exit ${result.exitCode}`} · ${result.ms}ms</div>`;
